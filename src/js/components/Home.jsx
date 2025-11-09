@@ -52,7 +52,7 @@ function Home() {
                 const textoLimpio = nuevaTarea.trim();
                 if (textoLimpio) {
                     try {
-                const response = await fetch(`https://playground.4geeks.com/todo/users/${username}/todos`, {
+                const response = await fetch(`https://playground.4geeks.com/todo/todos/${username}`, {
                             method: 'POST',
                             headers: { 'content-type': 'application/json' },
                             body: JSON.stringify({ 
@@ -78,7 +78,7 @@ function Home() {
         // Eliminar Tareas
         const handleDeleteTodo = async (id) => {
             try {
-                const response = await fetch(`${urlBase}/todos/${id}`, {
+                const response = await fetch( `https://playground.4geeks.com/todo/todos/${id}`, {
                     method: 'DELETE',
                 });
 
@@ -91,6 +91,7 @@ function Home() {
                 console.error('Error eliminando tarea', error);
             }
         };
+        
         //ejecutar al cargar la página
         useEffect(() => {
             createUser();
